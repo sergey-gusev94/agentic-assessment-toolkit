@@ -341,9 +341,10 @@ concurrency, and dry-run behavior are command-line options. Agent, model,
 reasoning effort, prompt, rubric, and agent arguments belong to the config and
 form part of its recorded identity.
 
-For scanned work, `codex-grader-luna6-max-scan-review` uses the same
-scan review instructions as `codex-judge-luna6-max`. When judging, set
-`--context-from` to the initial grader config used for those submissions.
+For scanned work, initial graders and final judges score readable answers
+and flag illegible answers in `justification.md` for staff review. When
+judging, set `--context-from` to the initial grader config used for those
+submissions.
 
 Initial-grader and final-judge configs use the same model matrix:
 

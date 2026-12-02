@@ -58,8 +58,8 @@ If part of the assignment, reference solution, or rubric source stays
 unreadable after escalation, do not withhold the grade for it: grade
 from what you can read, and state in `justification.md` which file and
 pages you could not read and how that limited the grading. The
-last-resort rule under Required output applies only to unreadable
-submission content.
+exception under Required output applies only when a technical failure
+prevents inspection of submitted work.
 
 The submission is everything under `/app/submission/`. When files
 overlap or duplicate one another — a revised upload beside an earlier
@@ -105,9 +105,21 @@ decompress it with `qpdf --qdf` and inspect the objects; in a
 temporary copy, sanitize malformed values (for example a Form XObject
 whose `/BBox` holds absurdly overflowed numbers) or draw the exposed
 form and image streams out with `pikepdf` or `pymupdf`; then render
-the repaired copy with `pdftoppm` and grade from that. If the content
-still cannot be read, follow the last-resort rule under Required
-output — never score a flagged page as blank or missing work.
+the repaired copy with `pdftoppm` and grade from the recovered evidence.
+Resolve the flag before deciding whether work is blank or missing.
+
+For scanned submissions, ignore faint stray marks, clearly erased work,
+writing showing through from the reverse side, and impressions from
+other sheets. If it helps distinguish an answer from show-through,
+compare the two sides and mirror the reverse image. Check for answers on
+continuation pages.
+
+When you can inspect the pages, score the readable work and produce
+the normal grading files. If a student's answer remains partly or wholly
+illegible, award only the points supported by readable evidence. In a
+Staff review section of `justification.md`, identify the affected page,
+question, and criteria. Explain which work was illegible and how that
+limited the score. Course staff can check the original before release.
 
 For PDF submissions, any claim that a page is blank, duplicated, or
 missing must cite the manifest: the page's ink fraction for blankness,
@@ -126,9 +138,9 @@ returning blank or garbled output — escalate through the installed
 readers until you can read it: `pymupdf` and `pikepdf` are
 preinstalled as alternative PDF engines, and `mutool` is a second,
 independent renderer beside poppler. The image is complete for
-grading; do not install additional tools — a run-time install makes
-the grade depend on the network. Score content as missing only after
-this escalation has genuinely failed.
+grading. Use the readers already installed so the grade stays
+reproducible. Follow the output rule below if a technical failure still
+prevents you from inspecting work that could affect the score.
 
 ## Static inspection rule
 
@@ -274,15 +286,12 @@ the render — image nonwhite fractions far above the page's ink
 fraction, more than one scan-sized image, or a null fraction — you
 read the extracted images and reconciled the difference. Then stop.
 
-A genuinely empty submission is graded, not withheld: when the
-content is readable but contains no gradable academic work, award 0
-on each criterion with that finding stated as the evidence. The
-exception below is only for content that exists but cannot be read.
+When you can inspect the submission, write the normal grading files
+even if some handwriting is illegible. Award 0 for criteria with no
+readable evidence of credit. Identify any affected criteria as
+described above. If you find no attempted work, record that finding.
 
-One exception, as a last resort: if submission content you know
-exists is still unreadable after the full escalation described above,
-do not fabricate a grade for it. Instead of writing `grading_result.json`, write
-`justification.md` alone, explaining exactly which files or pages are
-unreadable and everything you tried. A missing grading result is a
-failed measurement that course staff will rerun; a fabricated zero
-would silently harm the student.
+Withhold the grade only if a file or rendering failure still prevents
+you from inspecting work that could affect the score after recovery.
+In that case write only `justification.md`. Identify the affected files
+or pages and describe the recovery you tried.

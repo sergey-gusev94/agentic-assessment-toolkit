@@ -64,8 +64,8 @@ If part of the assignment, reference solution, or rubric source stays
 unreadable after escalation, do not withhold the grade for it: grade
 from what you can read, and state in `justification.md` which file and
 pages you could not read and how that limited the grading. The
-last-resort rule under Required output applies only to unreadable
-submission content.
+exception under Required output applies only when a technical failure
+prevents inspection of submitted work.
 
 The submission is everything under `/app/submission/`. When files
 overlap or duplicate one another — a revised upload beside an earlier
@@ -112,16 +112,20 @@ temporary copy, sanitize malformed values (for example a Form XObject
 whose `/BBox` holds absurdly overflowed numbers) or draw the exposed
 form and image streams out with `pikepdf` or `pymupdf`; then render
 the repaired copy with `pdftoppm` and grade from the recovered evidence.
-Resolve the flag before concluding that the work is blank or missing.
-If clearly identifiable student work remains unreadable and could affect
-the score, use the last-resort rule under Required output.
+Resolve the flag before deciding whether work is blank or missing.
 
-For scanned submissions, ignore faint stray marks, mirrored writing
-showing through from the other side, and impressions from other sheets.
-Use visual inspection to decide whether marks show attempted work. Ink
-fraction alone measures marks on the page. If marks could be an answer,
-compare with the reverse side when available, mirroring it if useful.
-Grade readable work, including answers on continuation pages.
+For scanned submissions, ignore faint stray marks, clearly erased work,
+writing showing through from the reverse side, and impressions from
+other sheets. If it helps distinguish an answer from show-through,
+compare the two sides and mirror the reverse image. Check for answers on
+continuation pages.
+
+When you can inspect the pages, score the readable work and produce
+the normal grading files. If a student's answer remains partly or wholly
+illegible, award only the points supported by readable evidence. In a
+Staff review section of `justification.md`, identify the affected page,
+question, and criteria. Explain which work was illegible and how that
+limited the score. Course staff can check the original before release.
 
 For PDF submissions, any claim that a page is blank, duplicated, or
 missing must cite the manifest: the page's ink fraction for blankness,
@@ -141,9 +145,8 @@ readers until you can read it: `pymupdf` and `pikepdf` are
 preinstalled as alternative PDF engines, and `mutool` is a second,
 independent renderer beside poppler. The image is complete for
 grading. Use the readers already installed so the grade stays
-reproducible. After recovery, grade the readable work. Use the last-resort
-rule under Required output if clearly identifiable student work remains
-unreadable and could affect the score.
+reproducible. Follow the output rule below if a technical failure still
+prevents you from inspecting work that could affect the score.
 
 ## Using the prior gradings
 
@@ -344,7 +347,8 @@ at stake.
 
 When later work uses an earlier wrong value correctly, say so and say that
 the error was charged only once. When a part is blank, say it was not
-answered and show how to start it.
+answered and show how to start it. When an answer is illegible, explain
+what can be read. Keep staff review notes in `justification.md`.
 
 Report numbers at the precision the problem warrants, not the precision of
 the reference solution. Prefer everyday words, and define any technical term
@@ -378,12 +382,12 @@ the render — image nonwhite fractions far above the page's ink
 fraction, more than one scan-sized image, or a null fraction — you
 read the extracted images and reconciled the difference. Then stop.
 
-When a readable submission contains no gradable work, award 0 on each
-criterion and state that finding in the evidence.
+When you can inspect the submission, write the normal grading files
+even if some handwriting is illegible. Award 0 for criteria with no
+readable evidence of credit. Identify any affected criteria as
+described above. If you find no attempted work, record that finding.
 
-Withhold the grade only if clearly identifiable student work remains
-unreadable after the recovery steps above and could affect the score.
-In that case write only `justification.md`. Specify which pages or files
-contain the unreadable work and what recovery you tried.
-Course staff review the affected work before assigning a score or
-releasing feedback.
+Withhold the grade only if a file or rendering failure still prevents
+you from inspecting work that could affect the score after recovery.
+In that case write only `justification.md`. Identify the affected files
+or pages and describe the recovery you tried.

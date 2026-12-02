@@ -583,14 +583,16 @@ network-dependent grade is not reproducible. When a submission holds
 overlapping or duplicate files, the grader grades the most complete
 version and names it in the overall comment; readable content with
 no gradable academic work scores zero on each criterion with that
-stated as evidence. The original grader prompt withholds scores for
-unreadable submission work after recovery. The `grader-scan-review`
-and final judge prompts direct the grader to ignore faint stray marks,
-mirrored show-through, and impressions from other sheets. They withhold
-a grade only when identifiable student work remains unreadable and
-could affect the score. On withholding, the grader writes
-`justification.md` alone, making the trial a failed measurement for
-staff review (see reward semantics). When part of
+stated as evidence. The initial grader and final judge ignore faint
+stray marks, clearly erased work, show-through, and impressions from
+other sheets. When they can inspect a scan, they score the readable
+work and write the normal grading files. A Staff review section in
+`justification.md` identifies
+illegible answers, their affected criteria, and how the unreadable work
+limited the score. Staff can check the original before release. A file
+or rendering failure that still prevents inspection of work that could
+affect the score after recovery leads to `justification.md` alone and a
+failed trial (see reward semantics). When part of
 the assignment, reference solution, or rubric source stays unreadable,
 the grader grades from what it can read and names the unreadable file
 and pages in `justification.md`: such a problem is the same for every
