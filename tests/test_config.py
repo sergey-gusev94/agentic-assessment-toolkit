@@ -75,12 +75,12 @@ def test_judge_config_loads(tmp_path: Path) -> None:
 
 
 COMMITTED_CONFIGS = sorted(CONFIGS_DIR.glob("*.toml"))
-# Every committed judge config with the initial grader it mirrors, paired
-# by filename so a config added without a test row is still compared.
+# Each judge config uses the settings of its initial grader. The Luna
+# judge also supports the initial grader for scans.
 GRADER_JUDGE_PAIRS = [
-    (judge.name.replace("-judge-", "-grader-", 1).removesuffix(".toml"), judge.stem)
+    (judge.stem.replace("-judge-", "-grader-", 1), judge.stem, "grader")
     for judge in sorted(CONFIGS_DIR.glob("*-judge-*.toml"))
-]
+] + [("codex-grader-luna6-max-scan-review", "codex-judge-luna6-max", "grader-scan-review")]
 
 
 @pytest.mark.parametrize("path", COMMITTED_CONFIGS, ids=lambda path: path.stem)
@@ -99,11 +99,13 @@ def test_committed_configs_are_found() -> None:
     assert len(COMMITTED_CONFIGS) > 1
     graders = {path.stem for path in CONFIGS_DIR.glob("*-grader-*.toml")}
     assert graders
-    assert {grader for grader, _ in GRADER_JUDGE_PAIRS} == graders
+    assert {grader for grader, _, _ in GRADER_JUDGE_PAIRS} == graders
 
 
-@pytest.mark.parametrize(("grader_name", "judge_name"), GRADER_JUDGE_PAIRS)
-def test_committed_judge_configs_match_initial_graders(grader_name: str, judge_name: str) -> None:
+@pytest.mark.parametrize(("grader_name", "judge_name", "grader_prompt"), GRADER_JUDGE_PAIRS)
+def test_committed_judge_configs_match_initial_graders(
+    grader_name: str, judge_name: str, grader_prompt: str
+) -> None:
     grader = load_config(CONFIGS_DIR / f"{grader_name}.toml")
     judge = load_config(CONFIGS_DIR / f"{judge_name}.toml")
 
@@ -116,7 +118,7 @@ def test_committed_judge_configs_match_initial_graders(grader_name: str, judge_n
     # a judge must inherit it too, or it judges under a different setup
     # than the gradings it reads.
     assert judge.agent_args == grader.agent_args
-    assert grader.prompt_name == "grader"
+    assert grader.prompt_name == grader_prompt
     assert grader.judge is False
     assert judge.prompt_name == "judge"
     assert judge.judge is True

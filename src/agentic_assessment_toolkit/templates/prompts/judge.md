@@ -111,9 +111,17 @@ decompress it with `qpdf --qdf` and inspect the objects; in a
 temporary copy, sanitize malformed values (for example a Form XObject
 whose `/BBox` holds absurdly overflowed numbers) or draw the exposed
 form and image streams out with `pikepdf` or `pymupdf`; then render
-the repaired copy with `pdftoppm` and grade from that. If the content
-still cannot be read, follow the last-resort rule under Required
-output — never score a flagged page as blank or missing work.
+the repaired copy with `pdftoppm` and grade from the recovered evidence.
+Resolve the flag before concluding that the work is blank or missing.
+If clearly identifiable student work remains unreadable and could affect
+the score, use the last-resort rule under Required output.
+
+For scanned submissions, ignore faint stray marks, mirrored writing
+showing through from the other side, and impressions from other sheets.
+Use visual inspection to decide whether marks show attempted work. Ink
+fraction alone measures marks on the page. If marks could be an answer,
+compare with the reverse side when available, mirroring it if useful.
+Grade readable work, including answers on continuation pages.
 
 For PDF submissions, any claim that a page is blank, duplicated, or
 missing must cite the manifest: the page's ink fraction for blankness,
@@ -132,9 +140,10 @@ returning blank or garbled output — escalate through the installed
 readers until you can read it: `pymupdf` and `pikepdf` are
 preinstalled as alternative PDF engines, and `mutool` is a second,
 independent renderer beside poppler. The image is complete for
-grading; do not install additional tools — a run-time install makes
-the grade depend on the network. Score content as missing only after
-this escalation has genuinely failed.
+grading. Use the readers already installed so the grade stays
+reproducible. After recovery, grade the readable work. Use the last-resort
+rule under Required output if clearly identifiable student work remains
+unreadable and could affect the score.
 
 ## Using the prior gradings
 
@@ -369,18 +378,12 @@ the render — image nonwhite fractions far above the page's ink
 fraction, more than one scan-sized image, or a null fraction — you
 read the extracted images and reconciled the difference. Then stop.
 
-A genuinely empty submission is graded, not withheld: when the
-content is readable but contains no gradable academic work, award 0
-on each criterion with that finding stated as the evidence. The
-exception below is only for content that exists but cannot be read.
+When a readable submission contains no gradable work, award 0 on each
+criterion and state that finding in the evidence.
 
-One exception, as a last resort: if submission content you know
-exists is still unreadable after the full escalation described above,
-do not fabricate a grade for it. Instead of writing `grading_result.json` and
-`feedback.md`, write
-`justification.md` alone, explaining exactly which files or pages are
-unreadable and everything you tried — no feedback document may reach a
-student for work that was not actually graded. A missing grading
-result is a
-failed measurement that course staff will rerun; a fabricated zero
-would silently harm the student.
+Withhold the grade only if clearly identifiable student work remains
+unreadable after the recovery steps above and could affect the score.
+In that case write only `justification.md`. Specify which pages or files
+contain the unreadable work and what recovery you tried.
+Course staff review the affected work before assigning a score or
+releasing feedback.

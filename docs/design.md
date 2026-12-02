@@ -571,8 +571,8 @@ evidence while the absence of one is not, and its final self-check
 requires the render of every page viewed, every flag addressed in the
 written evidence, and every measured render-versus-inventory
 disagreement reconciled against the extracted images. A flagged page
-is never
-scored as blank or missing: the grader repairs a temporary copy
+goes through recovery before the grader decides whether it is blank
+or missing. The grader repairs a temporary copy
 (`qpdf`/`mutool clean` rewrites, sanitizing malformed values such as
 an overflowed Form-XObject bounding box, exposing form streams) and
 re-renders; claims that pages are blank, duplicated, or missing must
@@ -583,12 +583,14 @@ network-dependent grade is not reproducible. When a submission holds
 overlapping or duplicate files, the grader grades the most complete
 version and names it in the overall comment; readable content with
 no gradable academic work scores zero on each criterion with that
-stated as evidence. Submission content still unreadable after repair
-must never receive a fabricated grade: the grader is directed to
-withhold `grading_result.json` and explain the problem in
-`justification.md`, making the trial a contract violation, a failed
-measurement that is rerun (see reward semantics), never a silent
-zero. The withholding rule covers only the submission. When part of
+stated as evidence. The original grader prompt withholds scores for
+unreadable submission work after recovery. The `grader-scan-review`
+and final judge prompts direct the grader to ignore faint stray marks,
+mirrored show-through, and impressions from other sheets. They withhold
+a grade only when identifiable student work remains unreadable and
+could affect the score. On withholding, the grader writes
+`justification.md` alone, making the trial a failed measurement for
+staff review (see reward semantics). When part of
 the assignment, reference solution, or rubric source stays unreadable,
 the grader grades from what it can read and names the unreadable file
 and pages in `justification.md`: such a problem is the same for every
