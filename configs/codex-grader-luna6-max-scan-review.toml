@@ -1,8 +1,0 @@
-# GPT-6 Luna initial grader with the revised scan review instructions.
-# Use codex-judge-luna6-max with this config as its context source.
-stage = "grade"
-agent = "codex"
-model = "openai/gpt-6-luna"
-reasoning_effort = "max"
-prompt = "grader-scan-review"
-rubric = "default"
