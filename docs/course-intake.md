@@ -27,9 +27,9 @@ separate deterministic `aat ingest-submissions` procedure described in
    courses at once if you have them.
 2. **Run.** `aat intake --all` (or `--course ID`) launches the Codex
    CLI once per unprocessed dump, sequentially, in a workspace-write
-   sandbox scoped to the data root, with pinned defaults
-   (`gpt-6.1-sol`, high reasoning effort; override with `--model` /
-   `--reasoning-effort`). Ten dumps means ten top-level runs. Within
+   sandbox scoped to the data root. It defaults to `gpt-6.3-astra` with
+   high reasoning effort. Use `--model` and `--reasoning-effort` to
+   override the defaults. Ten dumps means ten top-level runs. Within
    each run, the primary agent delegates one read-only audit per
    material-backed assignment, waits for every audit, writes the
    artifacts itself, and delegates a final coverage review. Output

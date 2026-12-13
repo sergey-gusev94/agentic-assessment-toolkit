@@ -31,7 +31,7 @@ from pathlib import Path
 from . import __version__, config
 from .hashing import sha256_dir, sha256_file
 
-DEFAULT_MODEL = "gpt-6.1-sol"
+DEFAULT_MODEL = "gpt-6.3-astra"
 DEFAULT_REASONING_EFFORT = "high"
 INTAKE_PROMPT_NAME = "intake"
 RECORD_FILENAME = "intake-record.json"

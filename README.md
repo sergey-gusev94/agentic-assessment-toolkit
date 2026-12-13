@@ -126,7 +126,7 @@ launching Harbor. Both modes are offline and require no credential.
 Place collected professor materials under `raw/<course_id>/` in the data root,
 then run `aat intake`. Intake asks the host Codex CLI to create the structured
 course tree, including a rubric draft for each material-backed assignment.
-The default model is `gpt-6.1-sol` with high reasoning effort; override it with
+Intake defaults to `gpt-6.3-astra` with high reasoning effort. Override these with
 `--model` and `--reasoning-effort`.
 
 Review the generated course and `intake-notes.md`, then run `aat check-course`
